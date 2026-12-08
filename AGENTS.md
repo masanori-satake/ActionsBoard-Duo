@@ -11,7 +11,7 @@
 
 ※例外：`.vscode/`, `.github/`, `scripts/`, `.gitignore` 等のVSIXパッケージ外の開発用設定・ドキュメントのみの更新は昇格不要。
 
-`package.json` の `version`、`package-lock.json`、`README.md`（バッジと本文の表記）、`CHANGELOG.md`（`## [X.Y.Z] - YYYY-MM-DD` 見出し、英語の箇条書きの後に日本語）を揃えること。整合は `npm run check-version` で検証する。
+`package.json` の `version`、`package-lock.json`、`README.md`（バッジ。本文に「現在のバージョン」行は置かない）、`CHANGELOG.md`（`## [X.Y.Z] - YYYY-MM-DD` 見出し、英語の箇条書きの後に日本語）を揃えること。整合は `npm run check-version` で検証する。
 
 ## 🔒 設計原則（Duo の約束）
 
