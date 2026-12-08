@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.1] - 2026-12-08
+
+### English
+
+- Added a screenshot of the CI board to the README.
+
+### 日本語
+
+- READMEにCIボードのスクリーンショットを追加しました。
+
 ## [1.6.0] - 2026-12-08
 
 ### English
