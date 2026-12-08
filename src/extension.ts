@@ -107,12 +107,12 @@ export function activate(context: vscode.ExtensionContext): void {
   const provider = new BoardTreeProvider(board);
   const statusBar = new BoardStatusBar();
 
-  const savedScope = context.workspaceState.get<ScopeFilter>("actionsBoardDuo.scope", "all");
-  const savedMode = context.workspaceState.get<DisplayMode>("actionsBoardDuo.displayMode", "all");
+  const savedScope = context.workspaceState.get<ScopeFilter>("actionsboardduo.scope", "all");
+  const savedMode = context.workspaceState.get<DisplayMode>("actionsboardduo.displayMode", "all");
   provider.scope = savedScope;
   provider.displayMode = savedMode;
 
-  const treeView = vscode.window.createTreeView("actionsBoardDuo.tree", {
+  const treeView = vscode.window.createTreeView("actionsboardduo.tree", {
     treeDataProvider: provider,
     dragAndDropController: new BoardDragAndDropController(),
     // No built-in collapse-all button: the extension's own collapse
@@ -137,9 +137,9 @@ export function activate(context: vscode.ExtensionContext): void {
   // to its filled "active" icon while it is the current state. Expansion
   // "manual" matches no preset, so no expansion button shows active.
   const syncStateContexts = () => {
-    void vscode.commands.executeCommand("setContext", "actionsBoardDuo.scope", provider.scope);
-    void vscode.commands.executeCommand("setContext", "actionsBoardDuo.displayMode", provider.displayMode);
-    void vscode.commands.executeCommand("setContext", "actionsBoardDuo.expansion", expansionMode);
+    void vscode.commands.executeCommand("setContext", "actionsboardduo.scope", provider.scope);
+    void vscode.commands.executeCommand("setContext", "actionsboardduo.displayMode", provider.displayMode);
+    void vscode.commands.executeCommand("setContext", "actionsboardduo.expansion", expansionMode);
   };
 
   const refreshUi = () => {
@@ -155,7 +155,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const collapseAllInternal = async () => {
     guardProgrammatic();
     try {
-      await vscode.commands.executeCommand("workbench.actions.treeView.actionsBoardDuo.tree.collapseAll");
+      await vscode.commands.executeCommand("workbench.actions.treeView.actionsboardduo.tree.collapseAll");
     } catch {
       // The workbench collapse command is registered for the tree view
       // itself (not tied to the title button); if it is ever missing,
@@ -262,7 +262,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("actionsBoardDuo")) {
+      if (e.affectsConfiguration("actionsboardduo")) {
         board.reloadConfig();
       }
     }),
@@ -272,13 +272,13 @@ export function activate(context: vscode.ExtensionContext): void {
     context.subscriptions.push(vscode.commands.registerCommand(id, handler));
   };
 
-  register("actionsBoardDuo.refresh", async () => {
+  register("actionsboardduo.refresh", async () => {
     await board.probeAll();
     await board.pollAll();
   });
 
-  register("actionsBoardDuo.focus", async () => {
-    await vscode.commands.executeCommand("actionsBoardDuo.tree.focus");
+  register("actionsboardduo.focus", async () => {
+    await vscode.commands.executeCommand("actionsboardduo.tree.focus");
   });
 
   // The status bar item's own click: open the board, and when the counts
@@ -288,20 +288,20 @@ export function activate(context: vscode.ExtensionContext): void {
   // same applyExpansion path as the title-bar button, so the mode
   // bookkeeping and epoch handling are shared. Healthy board: the click
   // only opens/focuses the panel and leaves the expansion alone.
-  register("actionsBoardDuo.statusBarClick", async () => {
-    await vscode.commands.executeCommand("actionsBoardDuo.tree.focus");
+  register("actionsboardduo.statusBarClick", async () => {
+    await vscode.commands.executeCommand("actionsboardduo.tree.focus");
     if (shouldExpandOnStatusClick(statusBar.currentCounts)) {
       await applyExpansion("failures");
     }
   });
 
-  register("actionsBoardDuo.openSettings", () => {
+  register("actionsboardduo.openSettings", () => {
     SettingsPanel.show(context, board);
   });
 
   const setScope = async (scope: ScopeFilter) => {
     provider.scope = scope;
-    await context.workspaceState.update("actionsBoardDuo.scope", scope);
+    await context.workspaceState.update("actionsboardduo.scope", scope);
     refreshUi();
   };
 
@@ -309,22 +309,22 @@ export function activate(context: vscode.ExtensionContext): void {
   // entry cannot override its command's icon, so the title bar swaps
   // between the two commands (via the scope context key) to show the
   // current state with a filled icon. Both twins run the same setter.
-  register("actionsBoardDuo.scopeAll", () => setScope("all"));
-  register("actionsBoardDuo.scopeAllActive", () => setScope("all"));
-  register("actionsBoardDuo.scopeMine", () => setScope("mine"));
-  register("actionsBoardDuo.scopeMineActive", () => setScope("mine"));
-  register("actionsBoardDuo.scopeStarred", () => setScope("starred"));
-  register("actionsBoardDuo.scopeStarredActive", () => setScope("starred"));
+  register("actionsboardduo.scopeAll", () => setScope("all"));
+  register("actionsboardduo.scopeAllActive", () => setScope("all"));
+  register("actionsboardduo.scopeMine", () => setScope("mine"));
+  register("actionsboardduo.scopeMineActive", () => setScope("mine"));
+  register("actionsboardduo.scopeStarred", () => setScope("starred"));
+  register("actionsboardduo.scopeStarredActive", () => setScope("starred"));
 
-  register("actionsBoardDuo.showStarredOnly", async () => {
+  register("actionsboardduo.showStarredOnly", async () => {
     provider.displayMode = "starred";
-    await context.workspaceState.update("actionsBoardDuo.displayMode", "starred");
+    await context.workspaceState.update("actionsboardduo.displayMode", "starred");
     refreshUi();
   });
 
-  register("actionsBoardDuo.showAll", async () => {
+  register("actionsboardduo.showAll", async () => {
     provider.displayMode = "all";
-    await context.workspaceState.update("actionsBoardDuo.displayMode", "all");
+    await context.workspaceState.update("actionsboardduo.displayMode", "all");
     refreshUi();
   });
 
@@ -333,10 +333,10 @@ export function activate(context: vscode.ExtensionContext): void {
   // button does), so each preset is a single command with a fixed icon.
   // The expansion context key is still maintained by refreshUi, but no
   // menu entry switches on it anymore.
-  register("actionsBoardDuo.expandFailures", () => applyExpansion("failures"));
-  register("actionsBoardDuo.expandRunning", () => applyExpansion("running"));
-  register("actionsBoardDuo.expandAll", () => applyExpansion("all"));
-  register("actionsBoardDuo.collapseAll", () => applyExpansion("collapsed"));
+  register("actionsboardduo.expandFailures", () => applyExpansion("failures"));
+  register("actionsboardduo.expandRunning", () => applyExpansion("running"));
+  register("actionsboardduo.expandAll", () => applyExpansion("all"));
+  register("actionsboardduo.collapseAll", () => applyExpansion("collapsed"));
 
   const setStarred = async (node: BoardNode | undefined, starred: boolean): Promise<void> => {
     if (!node?.workflow || !node.group) {
@@ -351,14 +351,14 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   };
 
-  register("actionsBoardDuo.addStar", async (node?: BoardNode) => setStarred(node, true));
-  register("actionsBoardDuo.removeStar", async (node?: BoardNode) => setStarred(node, false));
+  register("actionsboardduo.addStar", async (node?: BoardNode) => setStarred(node, true));
+  register("actionsboardduo.removeStar", async (node?: BoardNode) => setStarred(node, false));
 
-  register("actionsBoardDuo.openRun", async (url?: string) => {
+  register("actionsboardduo.openRun", async (url?: string) => {
     await openExternalUrl(url);
   });
 
-  register("actionsBoardDuo.openWorkflowPage", async (node?: BoardNode) => {
+  register("actionsboardduo.openWorkflowPage", async (node?: BoardNode) => {
     if (!node?.workflow || !node.account || isPlanEntry(node.workflow)) {
       return;
     }
@@ -366,7 +366,7 @@ export function activate(context: vscode.ExtensionContext): void {
     await openExternalUrl(url);
   });
 
-  register("actionsBoardDuo.openPlanPage", async (node?: BoardNode) => {
+  register("actionsboardduo.openPlanPage", async (node?: BoardNode) => {
     if (!node?.workflow || !node.account || !isPlanEntry(node.workflow)) {
       return;
     }

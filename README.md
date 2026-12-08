@@ -1,6 +1,6 @@
 # ActionsBoard-Duo
 
-[![Version](https://img.shields.io/badge/version-v1.5.3-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.6.0-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.actionsboard-duo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.actionsboard-duo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/actionsboard-duo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/actionsboard-duo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/ActionsBoard-Duo)](https://github.com/masanori-satake/ActionsBoard-Duo/releases)
@@ -67,9 +67,9 @@ The name ends in "-Duo" because the extension works together with your CI server
 <a id="en-settings"></a>
 ### 🔧 Settings
 
-Builds are fetched every 30 seconds while the board is visible and every 300 seconds while it is hidden. Server health is checked every 120 seconds. You can change all three on the settings screen or in settings JSON (`actionsBoardDuo.pollIntervalVisibleSeconds`, `actionsBoardDuo.pollIntervalHiddenSeconds`, `actionsBoardDuo.livenessIntervalSeconds`).
+Builds are fetched every 30 seconds while the board is visible and every 300 seconds while it is hidden. Server health is checked every 120 seconds. You can change all three on the settings screen or in settings JSON (`actionsboardduo.pollIntervalVisibleSeconds`, `actionsboardduo.pollIntervalHiddenSeconds`, `actionsboardduo.livenessIntervalSeconds`).
 
-Accounts and groups are stored in your user settings (`actionsBoardDuo.accounts`, `actionsBoardDuo.groups`), so you can read, edit, and back them up as JSON. Tokens are not in there — they are kept in SecretStorage only.
+Accounts and groups are stored in your user settings (`actionsboardduo.accounts`, `actionsboardduo.groups`), so you can read, edit, and back them up as JSON. Tokens are not in there — they are kept in SecretStorage only.
 
 The settings form has no reorder controls of its own. To change the order of groups or watched items, drag them in the board tree (groups within the same account; workflows can also be moved into another group). The order is saved to the same settings, so the form shows it too.
 
@@ -154,9 +154,9 @@ MIT — see [LICENSE](LICENSE).
 <a id="ja-settings"></a>
 ### 🔧 設定
 
-ビルドの取得は、盤面の表示中が30秒ごと、非表示の間が300秒ごとです。サーバの死活確認は120秒ごとです。いずれも設定画面か、設定 JSON（`actionsBoardDuo.pollIntervalVisibleSeconds`、`actionsBoardDuo.pollIntervalHiddenSeconds`、`actionsBoardDuo.livenessIntervalSeconds`）で変更できます。
+ビルドの取得は、盤面の表示中が30秒ごと、非表示の間が300秒ごとです。サーバの死活確認は120秒ごとです。いずれも設定画面か、設定 JSON（`actionsboardduo.pollIntervalVisibleSeconds`、`actionsboardduo.pollIntervalHiddenSeconds`、`actionsboardduo.livenessIntervalSeconds`）で変更できます。
 
-アカウントとグループはユーザー設定（`actionsBoardDuo.accounts`、`actionsBoardDuo.groups`）に保存されるので、JSON のまま読んだり、編集したり、バックアップしたりできます。トークンはそこには入っていません。SecretStorage のみに置きます。
+アカウントとグループはユーザー設定（`actionsboardduo.accounts`、`actionsboardduo.groups`）に保存されるので、JSON のまま読んだり、編集したり、バックアップしたりできます。トークンはそこには入っていません。SecretStorage のみに置きます。
 
 並べ替えは設定フォームではなく、ボードのツリーでドラッグして行います（グループは同じアカウント内、ワークフローは別グループへの移動もできます）。順序は同じ設定に保存され、フォームにもその順序で出ます。
 

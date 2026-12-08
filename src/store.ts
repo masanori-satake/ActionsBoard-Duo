@@ -2,7 +2,7 @@ import * as vscode from "vscode";
 import { clampIntervalSeconds, sanitiseConfig, toNotificationScope } from "./core/config";
 import type { AccountHealth, AppConfig } from "./core/types";
 
-const SECTION = "actionsBoardDuo";
+const SECTION = "actionsboardduo";
 
 export function readConfig(): AppConfig {
   const cfg = vscode.workspace.getConfiguration(SECTION);
@@ -58,7 +58,7 @@ export async function writeSettings(patch: Partial<BoardSettings>): Promise<void
   if (patch.notificationScope !== undefined) await cfg.update("notificationScope", patch.notificationScope, target);
 }
 
-const patKey = (accountId: string) => `actionsBoardDuo.pat.${accountId}`;
+const patKey = (accountId: string) => `actionsboardduo.pat.${accountId}`;
 
 /** PATs live only in SecretStorage, keyed by account id. */
 export class TokenStore {
@@ -77,7 +77,7 @@ export class TokenStore {
   }
 }
 
-const HEALTH_KEY = "actionsBoardDuo.health";
+const HEALTH_KEY = "actionsboardduo.health";
 
 /** Persisted per-account health, so 最終確認 survives restarts. */
 export function readHealth(state: vscode.Memento): Map<string, AccountHealth> {
