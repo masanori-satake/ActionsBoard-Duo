@@ -16,7 +16,7 @@ workflows and their latest state. The rows are a touch smaller/thinner
 than the first drawing and are centred as a group on the canvas: the
 middle row sits exactly on the vertical centre line (y=256).
 
-Drawn at 4x the 512 master (2048) and downscaled to 256x256, the size
+Drawn at 4x the 512 master (2048) and downscaled to 512x512, the size
 this repository ships.
 """
 
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 
 MASTER = 512
 SS = 4  # supersampling over the master
-OUT = 256
+OUT = 512
 
 GROUND = (0x1E, 0x4A, 0x7A)
 CORAL = (0xE8, 0x6A, 0x4A)
