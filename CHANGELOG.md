@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1] - 2026-12-08
+
+### Changed
+
+- Removed the "Current version" line from the README (both English and Japanese); the version badge at the top remains the single version mention. The settings (configuration) title in `package.json` now goes through the nls files as `%config.title%` (English and Japanese both keep the product name "ActionsBoard-Duo"), matching how the other manifest strings are localised. No behaviour change.
+
+- README の「現在のバージョン」行を英語・日本語とも削除しました。版数の表示は冒頭のバッヂに一本化します。あわせて `package.json` の設定（configuration）タイトルを `%config.title%` として nls ファイル経由にしました（英語・日本語とも製品名「ActionsBoard-Duo」のままです）。マニフェストの他の文字列と同じ扱いに揃えるためです。動作に変更はありません。
+
 ## [1.5.0] - 2026-11-24
 
 ### Added
