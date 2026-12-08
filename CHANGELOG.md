@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.3] - 2026-12-08
+
+### English
+
+- Reordered the view title-bar buttons, left to right: Settings, the three scope buttons (internal order unchanged), Starred only, the three expand buttons (failures only, running too, expand all), Collapse all, and Refresh. Related buttons stay next to each other, and Refresh moves to the far right, nearest the editor tabs. Only the `navigation@` group numbers in `contributes.menus["view/title"]` changed; the `when` conditions and every command's behaviour are unchanged.
+
+### 日本語
+
+- ビューのタイトルバーボタンを左から右へ並び替えました。設定、スコープ3つ（内部の順序はそのまま）、お気に入りのみ、展開系3つ（エラーのみ展開、実行中も展開、すべて展開）、すべて畳む、更新の順です。同じ種類のボタンは隣同士にまとめ、更新はエディタタブに近い一番右へ移しました。変更したのは `contributes.menus["view/title"]` の `navigation@` 番号だけで、`when` 条件と各コマンドの動作は変わりません。
+
 ## [1.5.2] - 2026-12-08
 
 ### English
