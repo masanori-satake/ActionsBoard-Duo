@@ -11,7 +11,7 @@
 
 ※例外：`.vscode/`, `.github/`, `scripts/`, `.gitignore` 等のVSIXパッケージ外の開発用設定・ドキュメントのみの更新は昇格不要。
 
-`package.json` の `version`、`package-lock.json`、`README.md`（バッジ。本文に「現在のバージョン」行は置かない）、`CHANGELOG.md`（`## [X.Y.Z] - YYYY-MM-DD` 見出し、英語の箇条書きの後に日本語）を揃えること。整合は `npm run check-version` で検証する。
+`package.json` の `version`、`package-lock.json`、`README.md`（バッジ。本文に「現在のバージョン」行は置かない）、`CHANGELOG.md`（題名 `# Changelog`、`## [X.Y.Z] - YYYY-MM-DD` 見出しの下に `### English` の箇条書き→`### 日本語` の箇条書き、というシリーズ標準形。過去エントリは書き換えない）を揃えること。版上げは `npm run update-version -- X.Y.Z` を使う（`package.json` の1行・キーソート済み形式は維持される）。整合は `npm run check-version` で検証する。
 
 ## 🔒 設計原則（Duo の約束）
 
@@ -46,5 +46,5 @@ npm run package   # 本番バンドル（vsce package で VSIX 化）
 - 言語は TypeScript（strict）。ビルドは esbuild で `dist/extension.js` にバンドルする。
 - `src/core/` は `vscode` に依存させない（単体テスト可能に保つ）。
 - ユーザー向け文字列は package.nls.json / package.nls.ja.json（マニフェスト分）と src/i18n.ts（実行時分）に置く。
-- README / CHANGELOG の体裁はシリーズ共通の型に従う（英語→日本語）。
+- README / CHANGELOG の体裁はシリーズ共通の型に従う（CHANGELOG は `### English` → `### 日本語` の標準形）。
 - 公開文書で「職場」とは書かない（必要なら「他環境」）。

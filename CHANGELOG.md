@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.2] - 2026-12-08
+
+### English
+
+- Series-consistency cleanup: the icon is now 512px (regenerated from the 512 master in `scripts/generate-icon.py`, same design and margins), matching the rest of the series. The manifest now declares Restricted Mode support as `limited`: workspace-folder values of the `actionsBoardDuo.*` settings are ignored there, so a workspace cannot redirect the board (or its stored tokens) to another server, while accounts and groups from user settings keep working. CHANGELOG entries now use the series standard form (`### English` followed by `### 日本語`), recorded in AGENTS.md. Added `scripts/update-version.js` (used for this version bump; it keeps `package.json` in its minified, sorted-key form and generates the standard CHANGELOG form) and `scripts/check-readme-anchors.js`, wired into `npm run lint`. `engines` (`^1.90.0`) already matches the series standard. No other behaviour change.
+
+### 日本語
+
+- シリーズ不統一の是正です。アイコンを512pxにしました（`scripts/generate-icon.py` の512マスターから再生成。デザイン・余白は同じ）で、シリーズの他本と揃えました。マニフェストに制限モードの宣言（`limited`）を追加しました。制限モードではワークスペースフォルダ側の `actionsBoardDuo.*` 設定値を無視するため、ワークスペースがボード（や保管中のトークン）の接続先を別のサーバへ向け替えることはできず、ユーザー設定のアカウント・グループはそのまま使えます。CHANGELOG の新規エントリはシリーズ標準形（`### English` → `### 日本語`）に統一し、AGENTS.md に規約を明記しました。`scripts/update-version.js` を追加して今回の版上げに使い（`package.json` の1行・キーソート済み形式を維持し、生成する CHANGELOG 雛形も標準形です）、`scripts/check-readme-anchors.js` を `npm run lint` に配線しました。`engines`（`^1.90.0`）は既にシリーズ標準どおりです。その他の挙動に変更はありません。
+
 ## [1.5.1] - 2026-12-08
 
 ### Changed
