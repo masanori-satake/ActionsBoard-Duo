@@ -310,7 +310,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<BoardNode> {
         }
         item.tooltip = `${job.name}\n${tooltipParts.join(" · ")}`;
         if (job.htmlUrl) {
-          item.command = { command: "actionsBoardDuo.openRun", title: "", arguments: [job.htmlUrl] };
+          item.command = { command: "actionsboardduo.openRun", title: "", arguments: [job.htmlUrl] };
         }
         return item;
       }

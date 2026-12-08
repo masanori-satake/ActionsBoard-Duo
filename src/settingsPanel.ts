@@ -173,7 +173,7 @@ export class SettingsPanel {
     private readonly board: Board,
   ) {
     this.panel = vscode.window.createWebviewPanel(
-      "actionsBoardDuo.settings",
+      "actionsboardduo.settings",
       t("settings.title"),
       vscode.ViewColumn.One,
       {

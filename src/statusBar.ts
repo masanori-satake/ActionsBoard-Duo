@@ -24,7 +24,7 @@ export class BoardStatusBar implements vscode.Disposable {
     // The item has its own click command: the plain "focus" command only
     // opens the board, while a click additionally expands the failures
     // when the displayed counts say something is wrong.
-    this.item.command = "actionsBoardDuo.statusBarClick";
+    this.item.command = "actionsboardduo.statusBarClick";
     this.item.show();
   }
 
