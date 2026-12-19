@@ -5,15 +5,19 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # 公開途中のキャンセルによる部分公開を防ぐため、リリースはキャンセルせず直列化する
   cancel-in-progress: false
 
 jobs:
   release:
-    name: 'VSCode拡張機能リリース実行 (Execute Base Release for VSCode)'
-    # 手動公開は main ブランチからのみ実行する
+    name: 'VSCode拡張機能リリース実行 (Execute VSCode Release)'
     if: github.ref == 'refs/heads/main'
-    uses: masanori-satake/common-workflows/.github/workflows/base-release-vscode.yml@v1
-    secrets: inherit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write
+    steps:
+      - uses: masanori-satake/common-workflows/.github/actions/release-vscode@v1
+        with:
+          ovsx_pat: ${{ secrets.OVSX_PAT }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
