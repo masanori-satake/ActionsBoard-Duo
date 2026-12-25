@@ -109,6 +109,7 @@ function isVsixRelevant(filepath) {
   const ignoredFiles = new Set([
     '.gitignore',
     '.markdownlint.json',
+    '.markdownlint-changelog.json',
     '.pre-commit-config.yaml',
     '.pre-commit-ci.yaml',
     '.vscode-test.mjs',
@@ -156,10 +157,15 @@ if (checkBump) {
     }
 
     if (!baseRef) {
-      // pre-commit.ci のように基準ブランチを含まない clone では比較できない。
-      // 版数の整合チェックは済んでいるため、ここでは警告に留める。
-      // 版上げ要否の判定は、基準コミットを渡す Base CI 側で行われる。
-      console.log('Warning: could not determine base git ref; skipping version bump check.');
+      // 基準参照を解決できないまま成功扱いにすると版上げ漏れが素通りするため失敗にする。
+      // 基準ブランチを含まない pre-commit.ci の clone では、この hook 自体を
+      // .pre-commit-ci.yaml の skip で対象外にし、版上げ判定は基準コミット
+      // (VERSION_BASE_REF) を渡す Base CI 側で必ず行う。
+      errors.push(
+        versionBaseRef
+          ? `VERSION_BASE_REF (${versionBaseRef}) could not be resolved to a commit. Cannot verify whether a version bump is required.`
+          : 'Could not determine base git ref (origin/main, main, origin/master, master). Cannot verify whether a version bump is required.'
+      );
     } else {
       let basePkgContent = null;
       try {
