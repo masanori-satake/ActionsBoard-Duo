@@ -159,7 +159,7 @@ if (checkBump) {
     if (!baseRef) {
       // 基準参照を解決できないまま成功扱いにすると版上げ漏れが素通りするため失敗にする。
       // 基準ブランチを含まない pre-commit.ci の clone では、この hook 自体を
-      // .pre-commit-ci.yaml の skip で対象外にし、版上げ判定は基準コミット
+      // .pre-commit-config.yaml の ci.skip で対象外にし、版上げ判定は基準コミット
       // (VERSION_BASE_REF) を渡す Base CI 側で必ず行う。
       errors.push(
         versionBaseRef
