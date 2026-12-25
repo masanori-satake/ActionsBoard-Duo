@@ -156,7 +156,10 @@ if (checkBump) {
     }
 
     if (!baseRef) {
-      errors.push('Could not determine base git ref (origin/main, main, etc.). Cannot verify whether a version bump is required.');
+      // pre-commit.ci のように基準ブランチを含まない clone では比較できない。
+      // 版数の整合チェックは済んでいるため、ここでは警告に留める。
+      // 版上げ要否の判定は、基準コミットを渡す Base CI 側で行われる。
+      console.log('Warning: could not determine base git ref; skipping version bump check.');
     } else {
       let basePkgContent = null;
       try {
