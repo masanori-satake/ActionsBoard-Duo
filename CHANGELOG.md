@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.2] - 2026-12-26
+
+### English
+
+- Excluded development-only configuration files (markdownlint and pre-commit settings) from the VSIX package. No functional change.
+
+### 日本語
+
+- 開発用設定ファイル（markdownlint と pre-commit の設定）をVSIXパッケージから除外しました。機能の変更はありません。
+
 ## [1.6.1] - 2026-12-08
 
 ### English
