@@ -10,3 +10,7 @@ tsconfig.json
 **/*.map
 *.vsix
 AGENTS.md
+.markdownlint.json
+.markdownlint-changelog.json
+.pre-commit-config.yaml
+.pre-commit-ci.yaml

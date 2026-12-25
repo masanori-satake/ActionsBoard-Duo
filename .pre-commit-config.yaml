@@ -30,6 +30,11 @@ repos:
         entry: scripts/run-pre-commit-check.sh
         language: script
         pass_filenames: false
+      - id: check-readme-anchors
+        name: check README anchors
+        entry: scripts/run-readme-anchor-check.sh
+        language: script
+        pass_filenames: false
 
 # pre-commit.ci の clone には基準ブランチが含まれないため check-version は実行しない。
 # 版上げ判定は Base CI が基準コミット (VERSION_BASE_REF) 付きで実行する。
