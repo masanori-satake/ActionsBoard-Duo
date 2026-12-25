@@ -108,7 +108,6 @@ function isVsixRelevant(filepath) {
   ];
   const ignoredFiles = new Set([
     '.gitignore',
-    '.vscodeignore',
     '.markdownlint.json',
     '.markdownlint-changelog.json',
     '.pre-commit-config.yaml',
